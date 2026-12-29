@@ -1,5 +1,5 @@
 /** ============================================================================
- * 1. Web Audio API 효과음 + 상황별 BGM 신디사이저 (crisis 트랙 추가)
+ * 1. Web Audio API 효과음 + 상황별 BGM 신디사이저
  * ============================================================================ */
 class SoundEngine {
   constructor() {
@@ -164,7 +164,7 @@ function getExpressionOverlayTexture(charId, expr) {
 }
 
 /** ============================================================================
- * 3. 고해상도 프로시저럴 배경 (야간 골목길 추가) & FX 텍스처
+ * 3. 고해상도 프로시저럴 배경 & FX 텍스처
  * ============================================================================ */
 const BG_TEXTURES = {};
 function buildBackgroundTextures() {
@@ -190,7 +190,6 @@ function buildBackgroundTextures() {
     sky.addColorStop(0, '#070914'); sky.addColorStop(1, '#161b2e');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#0d101c'; ctx.fillRect(0, 40, 260, h); ctx.fillRect(980, 40, 300, h);
-    // 가로등 불빛 원뿔
     const lamp = ctx.createRadialGradient(640, 110, 15, 640, 360, 390);
     lamp.addColorStop(0, 'rgba(255, 210, 130, 0.55)'); lamp.addColorStop(1, 'rgba(255, 180, 90, 0)');
     ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
@@ -283,7 +282,7 @@ function buildFXTextures() {
 }
 
 /** ============================================================================
- * 4. 아이템, 엔딩 목록, 고긴장감 장편 스토리 데이터 (6개 챕터)
+ * 4. 아이템, 엔딩 목록, 스토리 데이터 (스포일러 제거 / 대면 씬 & 개연성 보강)
  * ============================================================================ */
 const ENDINGS = {
   end_seo_true: { title: '노을 아래 맞잡은 손', route: '강서연 True' },
@@ -313,6 +312,15 @@ const ITEMS = {
       none: { expr: null, fx: 'note', stats: { sincere: 8 }, text: '가방 속 분배기를 만지작거리며 서연이 듣던 기타 리프를 떠올렸다.' }
     }
   },
+  cat_treat: {
+    name: '고양이 간식 츄르',
+    desc: '삼색 고양이 깜지를 위해 챙긴 간식. 서연의 경계심을 단번에 풀어준다.',
+    reactions: {
+      seoyeon: { expr: 'happy', fx: 'heart', stats: { sincere: 16, bold: 8 }, text: '"야, 미친! 너 센스 뭐야?! 깜지야 이리 와, 1반 녀석이 맛있는 거 사 왔대!" 서연의 눈이 반짝였다.' },
+      yuri: { expr: 'smirk', fx: 'sparkle', stats: { wit: 14 }, text: '"후훗, 길고양이 간식? 강서연의 환심을 사기엔 꽤 치밀한 무기네."' },
+      none: { expr: null, fx: 'sparkle', stats: { sincere: 8 }, text: '주머니 속 간식을 확인했다. 구관 뒤편 삼색이가 좋아할 것 같다.' }
+    }
+  },
   bandage: {
     name: '구급 반창고 세트',
     desc: '상처 난 손등을 치료할 수 있는 멸균 반창고. 진심을 전하기 좋다.',
@@ -324,10 +332,10 @@ const ITEMS = {
   },
   student_memo: {
     name: '학생회 조작 징계안 사본',
-    desc: '한유리가 서연의 폭력 사건 날짜를 임의로 조작한 결정적 내부 증거.',
+    desc: '한유리가 서연의 사건 날짜를 임의로 수정한 결정적 내부 증거.',
     reactions: {
       seoyeon: { expr: 'serious', fx: 'sparkle', stats: { wit: 20, sincere: 10 }, text: '"...미친, 이걸 네가 어떻게 빼돌렸어?! 한유리 그 녀석, 완전 급소 잡혔네!"' },
-      yuri: { expr: 'shock', fx: 'sweat', stats: { bold: 15, wit: 18 }, text: '"잠깐, 그 원본 사본을 네가 어떻게...! ...하, 역시 널 얕볼 게 아니었어. 무섭네, 너."' },
+      yuri: { expr: 'shock', fx: 'sweat', stats: { bold: 15, wit: 18 }, text: '"잠깐, 아까 떨어진 초안을 네가 주워 갔던 거야?! ...하, 역시 널 얕볼 게 아니었어."' },
       none: { expr: null, fx: 'sparkle', stats: { wit: 12 }, text: '날짜 조작의 흔적이 남은 서명란을 다시 한번 눈에 새겼다.' }
     }
   }
@@ -342,7 +350,7 @@ const CHARS = {
 
 const STORY = {
   // ================= 1장: 구관 뒤편의 경고 =================
-  p1: { ch: '1장 · 구관 뒤편의 경고', bg: 'backyard_sunset', mood: 'sunset', sp: 'narrator', text: '오후 4시 50분. 붉은 노을이 스며드는 구관 뒤편 자판기 앞.\n전교에서 아무도 말조차 못 거는 "강서연"이 벽에 기댄 채, 빨갛게 까진 손등을 거칠게 털어내고 있었다.', next: 'p2' },
+  p1: { ch: '1장 · 구관 뒤편의 경고', bg: 'backyard_sunset', mood: 'sunset', sp: 'narrator', text: '오후 4시 50분. 붉은 노을이 스며드는 구관 뒤편 자판기 앞.\n전교에서 아무도 말조차 못 거는 "강서연"이 벽에 기댄 채, 빨갛게 까진 손등을 털어내며 발치의 삼색 고양이를 달래고 있었다.', next: 'p2' },
   p2: { bg: 'backyard_sunset', sp: 'narrator', text: '그녀의 목에 걸린 이어폰에서는 시끄러운 록 기타 소리가 새어 나오고 있었다.\n그 순간, 내가 마시려던 캔커피가 바닥을 구르며 그녀의 운동화 코앞에 멈춰 섰다.', next: 'p3' },
   p3: { bg: 'backyard_sunset', ch_id: 'seoyeon', expr: 'serious', fx: 'dark', sfx: 'alert', sp: 'seoyeon', text: '"...거기 1반 녀석. 아까부터 담벼락 뒤에서 다 보고 있었지? 눈 똑바로 뜨고 대답해. 방금 쟤네가 나한테 지껄인 거, 어디까지 들었어?"', next: 'p4' },
   p4: { bg: 'backyard_sunset', sp: 'narrator', text: '서연이 성큼 다가서며 내 바로 앞 벽을 짚었다. 숨결이 닿을 만큼 가까운 거리.\n날카로운 눈빛 뒤로, 왠지 모를 절박함과 경계심이 서려 있었다.', next: 'c1' },
@@ -351,18 +359,18 @@ const STORY = {
     text: '서연의 시선이 매섭다. 10초 안에 기세에 밀리지 않고 대답해야 한다!',
     timeout: 10, onTimeout: 'c1_to',
     choices: [
-      { text: '"다 들었어. 중학교 때 일로 협박당하는 중이지? 손등부터 닦아." (진심 +15)', eff: { sincere: 15, bold: 5 }, fx: 'heart', next: 'c1_a' },
-      { text: '"협박 내용보다 네 이어폰 노래가 더 시끄러워서 못 들었는데?" (대담함 +15)', eff: { bold: 15, wit: 5 }, fx: 'note', next: 'c1_b' },
-      { text: '"너 때문에 떨어진 500원 줍느라 바빴어. 발 좀 치워줄래?" (눈치 +15)', eff: { wit: 15 }, fx: 'sparkle', next: 'c1_c' }
+      { text: '"다 들었어. 중학교 때 일로 협박당하는 중이지? 손등부터 닦아."', eff: { sincere: 15, bold: 5 }, fx: 'heart', next: 'c1_a' },
+      { text: '"협박 내용보다 네 이어폰 노래가 더 시끄러워서 못 들었는데?"', eff: { bold: 15, wit: 5 }, fx: 'note', next: 'c1_b' },
+      { text: '"너 때문에 떨어진 500원 줍느라 바빴어. 고양이 옆에 발 좀 치워줄래?"', eff: { wit: 15 }, fx: 'sparkle', next: 'c1_c' }
     ]
   },
   c1_a: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'blush', fx: 'heart', sp: 'seoyeon', text: '"...뭐? 너 지금 내 손등 보자고 그 말을... 하, 미친 놈. 겁이 상실됐냐? ...됐고, 입 다물어 준다면 일단 넘어가 주지."', gain: 'bandage', next: 'p5' },
   c1_b: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'smirk', fx: 'note', sp: 'seoyeon', text: '"푸핫... 너 간땡이가 배 밖으로 나왔구나? 보통은 이 거리면 오줌 지릴 텐데. 합격, 이 노래 제목 맞히면 살려줄게."', gain: 'earphone_adapter', next: 'p5' },
-  c1_c: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'happy', fx: 'sparkle', sp: 'seoyeon', text: '"...하? 이 상황에서 500원 타령이 나와? 너 진짜 맹한 건지 능구렁이인지 모르겠네. 일단 귀찮으니 꺼져."', gain: 'bandage', next: 'p5' },
-  c1_to: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'serious', fx: 'sweat', sp: 'seoyeon', text: '"...뭘 그렇게 굳어서 말도 못 해? 칫, 겁먹었으면 어디 가서 떠벌리지 말고 그냥 꺼지든가." (망설여서 호감도 상승 실패)', next: 'p5' },
-  p5: { bg: 'backyard_sunset', ch_id: 'seoyeon', expr: 'cool', sp: 'seoyeon', text: '"근데 1반, 조심해라. 오늘 밤 하굣길엔 뒷골목 쪽으로 다니지 말고. ...별 뜻은 없고, 요즘 파리들이 꼬여서 말이야."', next: 'd2_1' },
+  c1_c: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'happy', fx: 'sparkle', sp: 'seoyeon', text: '"...하? 이 상황에서 500원 타령이 나와? 너 진짜 맹한 건지 능구렁이인지 모르겠네. 일단 깜지 밥이나 마저 줘야겠다."', gain: 'cat_treat', next: 'p5' },
+  c1_to: { bg: 'backyard_sunset', mood: 'sunset', ch_id: 'seoyeon', expr: 'serious', fx: 'sweat', sp: 'seoyeon', text: '"...뭘 그렇게 굳어서 말도 못 해? 칫, 겁먹었으면 어디 가서 떠벌리지 말고 그냥 꺼지든가."', next: 'p5' },
+  p5: { bg: 'backyard_sunset', ch_id: 'seoyeon', expr: 'cool', sp: 'seoyeon', text: '"근데 1반, 조심해라. 오늘 밤 하굣길엔 뒷골목 쪽으로 다니지 말고. ...별 뜻은 없고, 요즘 파리들이 꼬여서 말이야.\n(💡 우측 상단 [🎒 가방]의 아이템을 캐릭터 앞에서 사용하면 호감도와 전용 반응을 얻을 수 있습니다!)"', next: 'd2_1' },
 
-  // ================= 2장: 밤 골목길의 습격 & 밀착 =================
+  // ================= 2장: 밤 골목길의 추격 =================
   d2_1: { ch: '2장 · 밤 골목길의 추격', bg: 'night_alley', mood: 'rain', sp: 'narrator', text: '그날 밤 9시. 야간 자율학습을 마치고 집으로 가던 어두운 뒷골목.\n가로등 불빛 아래, 낯익은 교복 재킷을 걸친 강서연이 사내 셋에게 둘러싸여 있는 것을 발견했다.', next: 'd2_2' },
   d2_2: { bg: 'night_alley', sp: 'thug', text: '"강서연, 넌 왜 착한 척 모범학교 다니면서 과거 세탁질이냐? 그때 네 친구 대신 감방 갈 뻔했던 건 잊었어? 오늘 돈 안 내놓으면 학교 정문에 다 뿌린다!"', next: 'd2_3' },
   d2_3: { bg: 'night_alley', ch_id: 'seoyeon', expr: 'serious', fx: 'sweat', sp: 'seoyeon', text: '"...입 닥쳐, 최도혁. 넌 나랑만 해결 보면 되잖아. 애들 핑계 대지 마." (서연이 주머니 속 핸드폰을 꽉 쥐고 있으나, 수적으로 완전히 불리하다!)', next: 'c2' },
@@ -371,9 +379,9 @@ const STORY = {
     text: '상대방 중 한 명이 쇠파이프를 들어 올리려 한다! 8초 안에 움직여야 한다!!',
     timeout: 8, onTimeout: 'c2_to',
     choices: [
-      { text: '스피커폰으로 "경찰서죠? 여기 흉기 난동입니다!" 외치며 난입 (대담함 +20)', eff: { bold: 20, wit: 5 }, fx: 'sparkle', next: 'c2_a' },
-      { text: '골목 끝 분리수거함 철제 셔터를 발로 차 시선을 끈 뒤 서연의 손을 잡아끈다 (진심 +20)', eff: { sincere: 20, bold: 10 }, fx: 'heart', next: 'c2_b' },
-      { text: '가방에서 카메라 플래시를 연속 터뜨리며 "증거 확보 완료!" 외친다 (눈치 +20)', eff: { wit: 20, bold: 5 }, fx: 'flare', next: 'c2_c' }
+      { text: '스피커폰으로 "경찰서죠? 여기 흉기 난동입니다!" 외치며 난입한다', eff: { bold: 20, wit: 5 }, fx: 'sparkle', next: 'c2_a' },
+      { text: '골목 끝 철제 셔터를 발로 차 시선을 끈 뒤 서연의 손을 잡아끈다', eff: { sincere: 20, bold: 10 }, fx: 'heart', next: 'c2_b' },
+      { text: '가방에서 카메라 플래시를 연속 터뜨리며 "증거 확보 완료!" 외친다', eff: { wit: 20, bold: 5 }, fx: 'flare', next: 'c2_c' }
     ]
   },
   c2_a: { bg: 'night_alley', ch_id: 'seoyeon', expr: 'shock', fx: 'sweat', sp: 'seoyeon', text: '"야, 미친 놈아!! 넌 왜 여길 끼어들어!! ...씨, 일단 뛰어!!"', next: 'd2_4' },
@@ -386,18 +394,19 @@ const STORY = {
   d2_6: { bg: 'night_alley', ch_id: 'seoyeon', expr: 'serious', sp: 'seoyeon', text: '"...근데 바보 같네. 내가 시비 휘말릴 수도 있는데 왜 뛰어든 거야. 내일부턴 엮이지 마. ...나 때문에 너까지 다치면 내가 화나니까."', next: 'd2_7' },
   d2_7: { bg: 'night_alley', sp: 'narrator', text: '그녀의 붉은 눈동자가 어둠 속에서 유난히 선명하게 빛났다.\n하지만 그때, 골목 어귀에서 누군가의 휴대폰 셔터 소리가 아주 작게 울렸다는 걸 우리는 미처 눈치채지 못했다.', next: 'd3_1' },
 
-  // ================= 3장: 가짜 히로인의 협박 & 분기 =================
+  // ================= 3장: 가짜 히로인의 함정 & 분기 =================
   d3_1: { ch: '3장 · 모범생의 함정', bg: 'hallway_day', mood: 'day', sp: 'narrator', text: '다음 날 점심시간. 구관으로 향하려던 내 앞을, 학생회 부회장 한유리가 서늘한 미소를 띤 채 가로막았다.', next: 'd3_2' },
   d3_2: { bg: 'hallway_day', ch_id: 'yuri', expr: 'smile', sp: 'yuri', text: '"어머, 1반. 어젯밤 9시 반에 골목길에서 꽤 스릴 있는 데이트라도 했니? 타교 불량배들까지 동원해서 말이야."', next: 'd3_3' },
   d3_3: { bg: 'hallway_day', ch_id: 'yuri', expr: 'smirk', fx: 'flare', sfx: 'glint', sp: 'yuri', text: '유리가 내민 태블릿 화면에는 어젯밤 내가 서연의 손을 잡고 골목을 뛰는 사진이 선명히 찍혀 있었다.', next: 'd3_4' },
   d3_4: { bg: 'hallway_day', ch_id: 'yuri', expr: 'serious', fx: 'dark', sfx: 'alert', sp: 'yuri', text: '"내가 이 사진을 학폭위에 넘기면 너도 강서연 공범으로 퇴학 처분 받을 거야. ...하지만 내 제안을 받으면 없던 일로 해줄게."', next: 'd3_5' },
-  d3_5: { bg: 'hallway_day', ch_id: 'yuri', expr: 'smirk', sp: 'yuri', text: '"강서연의 징계 동의서에 증인으로 서명해. 그럼 넌 안전해지고, 앞으로 이 학교에서 내 가장 가까운 파트너가 되는 거야. 어때?"', gain: 'student_memo', next: 'c3' },
+  d3_5: { bg: 'hallway_day', ch_id: 'yuri', expr: 'smirk', sp: 'yuri', text: '"강서연의 징계 동의서에 증인으로 서명해. 그럼 앞으로 이 학교에서 내가 널 지켜줄게."\n그녀가 서류철을 내밀던 순간, 철제 클립에 끼어 있던 메모 한 장이 실수로 내 발치에 툭 떨어졌다.', next: 'd3_6' },
+  d3_6: { bg: 'hallway_day', sp: 'narrator', text: '유리가 태블릿 화면을 고쳐 잡는 찰나, 나는 그 메모를 발끝으로 슬쩍 끌어당겨 주머니 속에 챙겼다. 날짜 조작의 흔적이 적힌 내부 초안이었다.', gain: 'student_memo', next: 'c3' },
   c3: {
     bg: 'hallway_day', ch_id: 'yuri', expr: 'smirk', mood: 'tense', sp: 'yuri',
     text: '절체절명의 분기점. 유리의 협박을 뚫고 서연의 곁에 설 것인가, 아니면 유리의 판에 직접 뛰어들 것인가?',
     choices: [
-      { text: '"협박 따위 안 통해. 서연이를 건드리면 네 비리부터 까발릴 줄 알아." (강서연 루트 진행)', eff: { sincere: 15, bold: 15 }, sfx: 'click', next: 'seo_4_1' },
-      { text: '"좋아, 서명할게. 대신 학생회실에서 단둘이 거래 조건부터 맞추자." (가짜 히로인: 한유리 루트 전환!)', eff: { wit: 15, bold: 10 }, sfx: 'branch', next: 'yuri_4_1' }
+      { text: '"협박 따위 안 통해. 서연이를 건드리면 네 비리부터 까발릴 줄 알아." [강서연 루트]', eff: { sincere: 15, bold: 15 }, sfx: 'click', next: 'seo_4_1' },
+      { text: '"좋아, 서명할게. 대신 학생회실에서 단둘이 거래 조건부터 맞추자." [한유리 루트 전환]', eff: { wit: 15, bold: 10 }, sfx: 'branch', next: 'yuri_4_1' }
     ]
   },
 
@@ -410,41 +419,44 @@ const STORY = {
     bg: 'rooftop_rain', ch_id: 'seoyeon', expr: 'serious', sp: 'seoyeon',
     text: '스스로 학교를 떠나려 하는 서연을 지금 붙잡아야 한다!',
     choices: [
-      { text: '자퇴서를 뺏어 찢어버리며 "네가 도망치면 내가 네 누명 혼자 다 뒤집어쓸 거야." (대담함 +20)', eff: { bold: 20, sincere: 10 }, fx: 'heart', next: 'seo_4_5' },
-      { text: '"한유리가 날짜 조작한 징계 초안 내가 갖고 있어. 우리 아직 안 졌어." (눈치 +20)', eff: { wit: 20, sincere: 10 }, fx: 'sparkle', next: 'seo_4_5' },
-      { text: '아무 말 없이 그녀의 차가운 손을 감싸 쥐며 "끝까지 네 편이야." (진심 +20)', eff: { sincere: 25 }, fx: 'heart', next: 'seo_4_5' }
+      { text: '자퇴서를 뺏어 찢어버리며 "네가 도망치면 내가 네 누명 혼자 다 뒤집어쓸 거야."', eff: { bold: 20, sincere: 10 }, fx: 'heart', next: 'seo_4_5' },
+      { text: '"유리가 실수로 떨어뜨린 조작 징계 초안 내가 갖고 있어. 우리 아직 안 졌어."', eff: { wit: 20, sincere: 10 }, fx: 'sparkle', next: 'seo_4_5' },
+      { text: '아무 말 없이 그녀의 차가운 손을 감싸 쥐며 "끝까지 네 편이야."', eff: { sincere: 25 }, fx: 'heart', next: 'seo_4_5' }
     ]
   },
   seo_4_5: { bg: 'rooftop_rain', ch_id: 'seoyeon', expr: 'blush', fx: 'heart', sp: 'seoyeon', text: '"...야, 너 진짜 지독한 놈이네. 그래, 어차피 망한 거 끝까지 가보자. 한유리 그 가식덩어리 코를 납작하게 눌러버리자고!"', next: 'seo_5_1' },
 
-  seo_5_1: { ch: '5장 · 학생회실 잠입 역전극', bg: 'student_council', mood: 'crisis', sp: 'narrator', text: '밤 7시, 어두운 학생회실. 유리가 커뮤니티에 올린 원본 조작 파일과 최도혁과 내통한 문자 내역을 찾기 위해 나와 서연은 몰래 잠입했다.\n그때! 복도 끝에서 당직 선생님과 한유리의 발소리가 들려온다!', next: 'seo_5_2' },
+  seo_5_1: { ch: '5장 · 잠입과 정면 돌파', bg: 'student_council', mood: 'crisis', sp: 'narrator', text: '밤 7시, 어두운 학생회실. 유리가 커뮤니티에 올린 원본 조작 파일과 최도혁과 내통한 문자 내역을 찾기 위해 나와 서연은 몰래 잠입했다.\n그때! 복도 끝에서 당직 선생님과 한유리의 발소리가 들려온다!', next: 'seo_5_2' },
   seo_5_2: { bg: 'student_council', ch_id: 'seoyeon', expr: 'shock', fx: 'sweat', sp: 'seoyeon', text: '"큰일 났다! USB 복사 80%밖에 안 됐는데 문 손잡이가 돌아가려 해!! 어떡해?!"', next: 'c_seo5' },
   c_seo5: {
     bg: 'student_council', ch_id: 'seoyeon', expr: 'shock', mood: 'crisis', sp: 'narrator',
     text: '문 열리기까지 8초! 들키면 퇴학 확정이다!',
     timeout: 8, onTimeout: 'c_seo5_to',
     choices: [
-      { text: '복사 완료 직전 USB를 뽑고 서연과 함께 거대한 커튼 뒤로 몸을 밀착해 숨는다 (진심 +15)', eff: { sincere: 15, bold: 10 }, fx: 'heart', next: 'seo_5_3' },
-      { text: '창문을 살짝 열어 빗소리를 낸 뒤, 서연에게 배란다 난간 쪽으로 빠지라고 신호 (눈치 +15)', eff: { wit: 15, bold: 10 }, fx: 'sparkle', next: 'seo_5_3' },
-      { text: '복사본을 쥐고 당당히 나가려다 반대로 전원을 차단해 암전 틈에 탈출한다 (대담함 +15)', eff: { bold: 20 }, fx: 'sparkle', next: 'seo_5_3' }
+      { text: '복사 완료 직전 USB를 뽑고 서연과 함께 거대한 커튼 뒤로 몸을 밀착해 숨는다', eff: { sincere: 15, bold: 10 }, fx: 'heart', next: 'seo_5_3' },
+      { text: '창문을 살짝 열어 빗소리를 낸 뒤, 서연에게 베란다 난간 쪽으로 빠지라고 신호한다', eff: { wit: 15, bold: 10 }, fx: 'sparkle', next: 'seo_5_3' },
+      { text: '복사본을 쥐고 두꺼비집 전원을 내려 암전 틈에 복도로 탈출한다', eff: { bold: 20 }, fx: 'sparkle', next: 'seo_5_3' }
     ]
   },
   c_seo5_to: { bg: 'student_council', ch_id: 'seoyeon', expr: 'serious', fx: 'dark', sfx: 'alert', sp: 'seoyeon', text: '"망설이지 마! 내 손 잡아!" 서연이 간발의 차로 USB를 뽑고 날 창가 사각지대로 끌어당겼다.', next: 'seo_5_3' },
-  seo_5_3: { bg: 'student_council', mood: 'sunset', sp: 'narrator', text: '우리는 간발의 차로 증거를 손에 넣었고, 다음 날 교무 회의와 교내 방송을 통해 유리의 여론 조작과 협박 녹취가 전부 공개되었다!', next: 'seo_6_1' },
+  seo_5_3: { bg: 'hallway_day', mood: 'tense', ch_id: 'yuri', expr: 'smirk', fx: 'flare', sfx: 'glint', sp: 'yuri', text: '다음 날 아침, 교무실 앞 복도. 학생들과 교감 선생님 앞에서 유리가 완벽한 미소를 띤 채 서연을 가리켰다.\n"선생님, 강서연 학생의 폭행 정황과 증언 자료를 모두 가져왔습니다."', next: 'seo_5_4' },
+  seo_5_4: { bg: 'hallway_day', sp: 'narrator', text: '나는 서연과 눈빛을 맞춘 뒤 한 걸음 앞으로 나서며 USB와 학생회 메모 사본을 교감 선생님 책상 위에 올려놓았다.\n"부회장, 어제 밤 학생회실 PC에서 지우려던 최도혁과의 통화 녹음과 날짜 조작 초안도 같이 제출할게."', next: 'seo_5_5' },
+  seo_5_5: { bg: 'hallway_day', ch_id: 'yuri', expr: 'shock', fx: 'sweat', sfx: 'alert', sp: 'yuri', text: '"뭐...?! 그, 그걸 어떻게 네가...! 아, 아니에요 선생님! 저건 누군가 날조한—"', next: 'seo_5_6' },
+  seo_5_6: { bg: 'hallway_day', ch_id: 'seoyeon', expr: 'smirk', fx: 'sparkle', sp: 'seoyeon', text: '"입 다물어, 부회장. IP 기록이랑 원본 파일까지 다 떴는데 무슨 수작이야?"\n교무실 안이 술렁이고 유리의 완벽한 가면이 산산조각 나는 순간, 서연이 내 어깨를 툭 치며 시원하게 웃었다.', next: 'seo_6_1' },
 
-  seo_6_1: { ch: '6장 · 노을 아래의 고백', bg: 'rooftop_evening', mood: 'sunset', sp: 'narrator', text: '징계는 완전 백지화되었고, 타교 불량배 최도혁 역시 경찰 신고로 자취를 감췄다.\n모든 폭풍이 지나간 축제 전야의 옥상. 서연이 난간에 기대어 나를 기다리고 있었다.', next: 'seo_6_2' },
+  seo_6_1: { ch: '6장 · 노을 아래의 고백', bg: 'rooftop_evening', mood: 'sunset', sp: 'narrator', text: '징계는 완전 백지화되었고, 유리는 부회장직에서 물러나 근신 처분을 받았다.\n모든 폭풍이 지나간 축제 전야의 옥상. 서연이 난간에 기대어 나를 기다리고 있었다.', next: 'seo_6_2' },
   seo_6_2: { bg: 'rooftop_evening', ch_id: 'seoyeon', expr: 'blush', fx: 'heart', sp: 'seoyeon', text: '"어이, 내 파트너. 이제 나한테 볼일 끝났으면 도망가도 되는데... 왜 아직 내 옆에 서 있냐?"', next: 'c_seo6' },
   c_seo6: {
     bg: 'rooftop_evening', ch_id: 'seoyeon', expr: 'blush', sp: 'seoyeon',
-    text: '서연이 장난스럽게 내 넥타이를 끌어당기며 눈을 맞췄다. (※ 남은 아이템이 있다면 지금 가방에서 사용하세요!)',
+    text: '서연이 장난스럽게 내 넥타이를 끌어당기며 눈을 맞췄다.\n(💡 가방에 남은 아이템이 있다면 지금 사용해서 마지막 호감도를 끌어올릴 수 있습니다!)',
     choices: [
-      { text: '"이제 시작인데 어딜 도망가. 네 옆자리는 평생 내 지정석이야." (대담함 +15)', eff: { bold: 15 }, fx: 'heart', next: 'seo_end_check' },
-      { text: '"네가 더 이상 혼자 이어폰에 숨지 않도록, 계속 곁에 있으려고." (진심 +15)', eff: { sincere: 15 }, fx: 'heart', next: 'seo_end_check' },
-      { text: '"한유리가 복수하러 오면 나 없인 못 막을 걸? 공범 계약 연장하자." (눈치 +15)', eff: { wit: 15 }, fx: 'sparkle', next: 'seo_end_check' }
+      { text: '"이제 시작인데 어딜 도망가. 네 옆자리는 평생 내 지정석이야."', eff: { bold: 15 }, fx: 'heart', next: 'seo_end_check' },
+      { text: '"네가 더 이상 혼자 이어폰에 숨지 않도록, 계속 곁에 있으려고."', eff: { sincere: 15 }, fx: 'heart', next: 'seo_end_check' },
+      { text: '"유리 녀석이 또 딴맘 품으면 나 없인 못 막을 걸? 공범 계약 연장하자."', eff: { wit: 15 }, fx: 'sparkle', next: 'seo_end_check' }
     ]
   },
   seo_end_check: {
-    autoBranch: (s) => (s.bold >= 50 && s.sincere >= 45) ? 'end_seo_true' : (s.wit >= 55 ? 'end_seo_partner' : 'end_seo_normal')
+    autoBranch: (s) => (s.bold >= 55 && s.sincere >= 50) ? 'end_seo_true' : (s.wit >= 42 ? 'end_seo_partner' : 'end_seo_normal')
   },
   end_seo_true: { bg: 'rooftop_evening', ch_id: 'seoyeon', expr: 'blush', fx: 'heart', sfx: 'branch', sp: 'seoyeon', text: '"...바보. 사실 골목길에서 네가 내 손 잡았을 때부터 이미 졌다니까."\n서연이 붉어진 얼굴로 내 손을 자기 주머니 속에 꽉 감싸 안았다.\n\n[TRUE ENDING: 노을 아래 맞잡은 손]', isEnding: true },
   end_seo_partner: { bg: 'rooftop_evening', ch_id: 'seoyeon', expr: 'smirk', fx: 'sparkle', sfx: 'branch', sp: 'seoyeon', text: '"좋아! 오늘부터 학교 최고의 콤비 탄생이네. 2학년 1반 녀석, 앞으로도 잘 부탁한다, 파트너?"\n유쾌하고 당당한 그녀와의 특별한 학창 시절이 활짝 열렸다.\n\n[SPECIAL ENDING: 학생회를 뒤집은 공범자]', isEnding: true },
@@ -457,9 +469,9 @@ const STORY = {
     bg: 'hallway_day', ch_id: 'seoyeon', expr: 'serious', sp: 'seoyeon',
     text: '서연이 배신감에 가득 차 날 추궁한다. 유리가 복도 모퉁이에서 이 장면을 지켜보고 있다!',
     choices: [
-      { text: '"각자 갈 길 가는 거야. 신경 끄고 조심해." (냉정하게 유리의 신뢰 획득 / 대담함 +15)', eff: { bold: 15, wit: 10 }, fx: 'sparkle', next: 'yuri_4_3' },
-      { text: '"...미안하다. 하지만 이 방법밖엔 없었어." (진심 +15)', eff: { sincere: 15 }, fx: 'sweat', next: 'yuri_4_3' },
-      { text: '눈짓으로 "유리 쪽 서류를 내가 먼저 파기할 테니 기다려" 신호를 보낸다 (눈치 +20)', eff: { wit: 20 }, fx: 'sparkle', next: 'yuri_4_3' }
+      { text: '"각자 갈 길 가는 거야. 신경 끄고 조심해."', eff: { bold: 15, wit: 10 }, fx: 'sparkle', next: 'yuri_4_3' },
+      { text: '"...미안하다. 하지만 이 방법밖엔 없었어."', eff: { sincere: 15 }, fx: 'sweat', next: 'yuri_4_3' },
+      { text: '눈짓으로 "유리 쪽 서류를 내가 먼저 처리할 테니 기다려" 신호를 보낸다', eff: { wit: 20 }, fx: 'sparkle', next: 'yuri_4_3' }
     ]
   },
   yuri_4_3: { bg: 'student_council', mood: 'tense', ch_id: 'yuri', expr: 'smirk', sp: 'yuri', text: '"어머, 방금 강서연 내치는 거 아주 인상적이었어. 근데 있잖아... 사실 나도 이제 강서연 따위엔 관심 없어졌어."', next: 'yuri_5_1' },
@@ -472,26 +484,26 @@ const STORY = {
     text: '폭주 직전의 유리를 8초 안에 멈춰야 한다!!',
     timeout: 8, onTimeout: 'c_yuri5_to',
     choices: [
-      { text: '그녀의 손목을 낚아채 라이터를 뺏고 "내가 네 편이라고 했잖아! 정신 차려!" 외친다 (대담함 +20)', eff: { bold: 20, sincere: 10 }, fx: 'heart', next: 'yuri_5_4' },
-      { text: '조용히 다가가 그녀를 꼭 껴안으며 "1등 아니어도 괜찮아. 내 앞에서는 숨 좀 쉬어." (진심 +25)', eff: { sincere: 25 }, fx: 'heart', next: 'yuri_5_4' },
-      { text: '"네가 자작극 꾸미면 강서연도, 나도 널 못 구해. 나한테 맡기고 그 서류 내놔." (눈치 +25)', eff: { wit: 25 }, fx: 'sparkle', next: 'yuri_5_4' }
+      { text: '손목을 낚아채 라이터를 뺏고 "내가 네 편이라고 했잖아! 정신 차려!" 외친다', eff: { bold: 20, sincere: 10 }, fx: 'heart', next: 'yuri_5_4' },
+      { text: '조용히 다가가 그녀를 꼭 껴안으며 "1등 아니어도 괜찮아. 내 앞에서는 숨 좀 쉬어."', eff: { sincere: 25 }, fx: 'heart', next: 'yuri_5_4' },
+      { text: '"네가 자작극 꾸미면 강서연도, 나도 널 못 구해. 나한테 맡기고 그 서류 내놔."', eff: { wit: 25 }, fx: 'sparkle', next: 'yuri_5_4' }
     ]
   },
-  c_yuri5_to: { bg: 'student_council', ch_id: 'yuri', expr: 'serious', fx: 'dark', sfx: 'alert', sp: 'yuri', text: '"...늦었어. 아무도 날 못 말려." 유리가 시험지 모서리에 불을 붙이려는 순간 내가 황급히 물을 쏟아 껐다. (스탯 감소/위기)', next: 'yuri_5_4' },
+  c_yuri5_to: { bg: 'student_council', ch_id: 'yuri', expr: 'serious', fx: 'dark', sfx: 'alert', sp: 'yuri', text: '"...늦었어. 아무도 날 못 말려." 유리가 시험지 모서리에 불을 붙이려는 순간 내가 황급히 물을 쏟아 껐다.', next: 'yuri_5_4' },
   yuri_5_4: { bg: 'student_council', mood: 'tense', ch_id: 'yuri', expr: 'blush', fx: 'sweat', sp: 'yuri', text: '"...흐윽, 바보야... 왜 이렇게까지 나를 말리는데. 난 너까지 이용하려고 했는데...!"', next: 'yuri_6_1' },
 
   yuri_6_1: { ch: '6장 · 안경 너머의 진심', bg: 'student_council', mood: 'sunset', sp: 'narrator', text: '우리는 몰래 시험지를 제자리에 돌려놓았고, 유리는 처음으로 아버지에게 자신의 진짜 속내를 털어놓았다.\n그리고 며칠 뒤 노을 지는 학생회실. 유리가 책상 모서리에 걸터앉아 나를 올려다봤다.', next: 'yuri_6_2' },
   yuri_6_2: { bg: 'student_council', ch_id: 'yuri', expr: 'blush', sp: 'yuri', text: '"이 안경, 사실 시력 나쁘지 않아. 완벽한 부회장 가면 쓰려고 꼈던 방패였어. ...이제 네가 직접 벗겨줄래?"', next: 'c_yuri6' },
   c_yuri6: {
     bg: 'student_council', ch_id: 'yuri', expr: 'blush', sp: 'yuri',
-    text: '창밖의 황금빛 노을이 유리의 은테 안경에 어렸다. 마지막으로 어떻게 대답할까?',
+    text: '창밖의 황금빛 노을이 유리의 은테 안경에 어렸다. 마지막으로 어떻게 대답할까?\n(💡 가방에 남은 아이템이 있다면 지금 사용해서 마지막 마음을 전할 수 있습니다!)',
     choices: [
-      { text: '안경을 조심스레 벗기며 "오늘부터 모범생 한유리는 끝이야. 내 거 해." (대담함 +15)', eff: { bold: 15, wit: 10 }, fx: 'heart', next: 'yuri_end_check' },
-      { text: '안경을 벗긴 뒤 "네가 어떤 모습이든 상관없어. 그냥 내 옆에 있어." (진심 +15)', eff: { sincere: 15 }, fx: 'heart', next: 'yuri_end_check' }
+      { text: '안경을 조심스레 벗기며 "오늘부터 모범생 한유리는 끝이야. 내 거 해."', eff: { bold: 15, wit: 10 }, fx: 'heart', next: 'yuri_end_check' },
+      { text: '안경을 벗긴 뒤 "네가 어떤 모습이든 상관없어. 그냥 내 옆에 있어."', eff: { sincere: 15 }, fx: 'heart', next: 'yuri_end_check' }
     ]
   },
   yuri_end_check: {
-    autoBranch: (s) => (s.bold >= 45 && s.wit >= 40) ? 'end_yuri_true' : (s.sincere >= 45 ? 'end_yuri_sweet' : 'end_yuri_bad')
+    autoBranch: (s) => (s.bold >= 48 && s.wit >= 45) ? 'end_yuri_true' : (s.sincere >= 40 ? 'end_yuri_sweet' : 'end_yuri_bad')
   },
   end_yuri_true: { bg: 'student_council', ch_id: 'yuri', expr: 'smirk', fx: 'heart', sfx: 'branch', sp: 'yuri', text: '안경을 벗자마자 드러난 유리의 아찔한 미소. 그녀가 내 넥타이를 끌어당겨 귓가에 속삭였다.\n"좋아. 오늘부터 내 모든 비밀과 진짜 모습은 오직 너한테만 허락할게."\n\n[HIDDEN TRUE ENDING: 가면 아래의 공범자]', isEnding: true },
   end_yuri_sweet: { bg: 'student_council', ch_id: 'yuri', expr: 'happy', fx: 'heart', sfx: 'branch', sp: 'yuri', text: '안경을 내려놓은 유리가 내 어깨에 살며시 기댔다.\n"고마워... 네 옆에서는 그냥 평범한 열여덟 살로 숨 쉴 수 있을 것 같아."\n\n[HIDDEN SWEET ENDING: 부회장의 온전한 휴식]', isEnding: true },
@@ -702,7 +714,7 @@ function renderNode(id) {
   }
   if (n.bg && state.currentBg !== n.bg) { state.currentBg = n.bg; bgSprite.texture = BG_TEXTURES[n.bg]; }
   if (n.gain && !state.inventory.includes(n.gain)) {
-    state.inventory.push(n.gain); sfx.play('item'); toast(`아이템 획득: ${ITEMS[n.gain].name}`);
+    state.inventory.push(n.gain); sfx.play('item'); toast(`아이템 획득: ${ITEMS[n.gain].name} (🎒 가방에서 사용!)`);
   }
 
   renderCharacter(n.ch_id || null, n.expr || 'neutral');
@@ -741,8 +753,7 @@ function renderNode(id) {
 function showChoices(node) {
   state.autoMode = false; bAuto.txt.text = '▶ AUTO';
   choiceC.removeChildren();
-  const list = node.choices;
-  list.forEach((c, idx) => {
+  node.choices.forEach((c, idx) => {
     const b = mkBtn(780, 50, c.text, node.timeout ? 0x2b1622 : 0x181c32, node.timeout ? 0xff5e7e : 0x7b88c9, 15, () => {
       clearChoiceTimer();
       if (c.eff) {
@@ -869,11 +880,11 @@ async function boot() {
   }); bAuto.btn.x = 110;
   const bLog = mkBtn(80, 38, '📜 기록', 0x22263a, 0x6c759d, 14, openLogModal); bLog.btn.x = 210;
   const bSav = mkBtn(80, 38, '💾 저장', 0x22263a, 0x6c759d, 14, () => {
-    localStorage.setItem('webgl_vn_v4', JSON.stringify({ nodeId: state.nodeId, stats: state.stats, inventory: state.inventory, history: state.history }));
+    localStorage.setItem('webgl_vn_v5', JSON.stringify({ nodeId: state.nodeId, stats: state.stats, inventory: state.inventory, history: state.history }));
     toast('현재 진행이 저장되었습니다.');
   }); bSav.btn.x = 300;
   const bLod = mkBtn(80, 38, '📂 로드', 0x22263a, 0x6c759d, 14, () => {
-    const raw = localStorage.getItem('webgl_vn_v4');
+    const raw = localStorage.getItem('webgl_vn_v5');
     if (!raw) return toast('저장된 데이터가 없습니다.');
     const s = JSON.parse(raw); state.nodeId = s.nodeId; state.stats = s.stats; state.inventory = s.inventory; state.history = s.history || [];
     updateHUD(); renderNode(state.nodeId); toast('세이브 데이터를 불러왔습니다.');
@@ -927,16 +938,18 @@ async function boot() {
     if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.();
   });
 
-  // 타이틀 화면
+  // 타이틀 화면 (uiLayer에 배치하여 엔딩 도감 모달과 충돌 방지)
   const titleOverlay = new PIXI.Container();
-  const ovBg = new PIXI.Graphics(); ovBg.beginFill(0x080912, 0.82); ovBg.drawRect(0, 0, WIDTH, HEIGHT);
+  const ovBg = new PIXI.Graphics(); ovBg.beginFill(0x080912, 0.84); ovBg.drawRect(0, 0, WIDTH, HEIGHT);
+  ovBg.eventMode = 'static';
   const t1 = new PIXI.Text('방과 후 구관 뒤편에서', { fontFamily: FONT_SERIF, fontSize: 50, fill: 0xffffff, fontWeight: 'bold' });
   t1.anchor.set(0.5); t1.x = WIDTH / 2; t1.y = 215;
   const t2 = new PIXI.Text('WebGL Suspense & Romance Simulator', { fontFamily: FONT_MAIN, fontSize: 17, fill: 0xff5e7e, fontWeight: 'bold' });
   t2.anchor.set(0.5); t2.x = WIDTH / 2; t2.y = 278;
   const stTxt = new PIXI.Text('스프라이트 불러오는 중...', { fontFamily: FONT_MAIN, fontSize: 15, fill: 0x9aa5ce });
   stTxt.anchor.set(0.5); stTxt.x = WIDTH / 2; stTxt.y = 338;
-  titleOverlay.addChild(ovBg, t1, t2, stTxt); modalLayer.addChild(titleOverlay);
+  titleOverlay.addChild(ovBg, t1, t2, stTxt);
+  uiLayer.addChild(titleOverlay);
 
   charTextures.seoyeon = await tryLoadImage(['sprites/seoyeon.png', 'seoyeon.png', 'input_file_0.png']);
   charTextures.yuri = await tryLoadImage(['sprites/yuri.png', 'yuri.png', 'input_file_1.png']);
@@ -945,7 +958,8 @@ async function boot() {
     : '⚠ sprites/seoyeon.png, yuri.png 경로를 확인해 주세요';
 
   const startBtn = mkBtn(260, 54, '▶ 게임 시작하기', 0x3b2434, 0xff5e7e, 18, () => {
-    sfx.init(); sfx.play('branch'); modalLayer.removeChildren();
+    sfx.init(); sfx.play('branch');
+    uiLayer.removeChild(titleOverlay);
     state.started = true; updateHUD(); renderNode('p1');
   });
   startBtn.btn.x = WIDTH / 2 - 275; startBtn.btn.y = 405;
@@ -963,7 +977,6 @@ async function boot() {
     if (flashOverlay.alpha > 0) flashOverlay.alpha = Math.max(0, flashOverlay.alpha - 0.03 * delta);
     if (!state.started) return;
 
-    // 제한시간 선택지 타이머
     if (state.choiceTimeoutMax > 0 && !state.modalOpen) {
       state.choiceTimeLeft -= delta;
       state.hbTick += delta;
