@@ -1003,7 +1003,41 @@ app.ticker.add((delta) => {
   } else { app.stage.x = 0; app.stage.y = 0; }
 });
 
-initStartupScreen();
+async function initStartupScreen() {
+  drawBackground('backyard_sunset');
+  const titleOverlay = new PIXI.Container();
+  const bg = new PIXI.Graphics(); bg.beginFill(0x090a12, 0.85); bg.drawRect(0, 0, WIDTH, HEIGHT);
+
+  const t1 = new PIXI.Text('방과 후 구관 뒤편에서', { fontSize: 46, fill: 0xffffff, fontWeight: 'bold' });
+  t1.anchor.set(0.5); t1.x = WIDTH / 2; t1.y = 230;
+
+  const t2 = new PIXI.Text('WebGL Multi-Route Romance Simulator', { fontSize: 18, fill: 0xff5e7e, fontWeight: 'bold' });
+  t2.anchor.set(0.5); t2.x = WIDTH / 2; t2.y = 288;
+
+  const statusTxt = new PIXI.Text('리소스를 불러오는 중...', { fontSize: 15, fill: 0x9aa5ce });
+  statusTxt.anchor.set(0.5); statusTxt.x = WIDTH / 2; statusTxt.y = 355;
+
+  titleOverlay.addChild(bg, t1, t2, statusTxt);
+  modalLayer.addChild(titleOverlay);
+
+  // sprites 폴더 우선 탐색 -> 없으면 루트 폴더 탐색
+  charTextures.seoyeon = await tryLoadImage(['sprites/seoyeon.png', 'seoyeon.png', 'input_file_0.png']);
+  charTextures.yuri = await tryLoadImage(['sprites/yuri.png', 'yuri.png', 'input_file_1.png']);
+
+  statusTxt.text = (charTextures.seoyeon && charTextures.yuri)
+    ? '준비 완료! 헤드폰 또는 스피커를 켜고 플레이하세요.'
+    : '⚠ 일부 이미지 경로를 확인해 주세요 (sprites/seoyeon.png, yuri.png)';
+
+  const startBtn = mkBtn(280, 56, '▶ 게임 시작하기', 0x3b2434, 0xff5e7e, 19, () => {
+    sfx.init(); sfx.play('branch');
+    modalLayer.removeChildren();
+    state.started = true;
+    updateHUD();
+    renderNode('p1');
+  });
+  startBtn.btn.x = WIDTH / 2 - 140; startBtn.btn.y = 420;
+  titleOverlay.addChild(startBtn.btn);
+}
 </script>
 </body>
 </html>
