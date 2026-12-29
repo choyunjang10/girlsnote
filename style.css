@@ -1,6 +1,15 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
 
+/* 고딕POP 폰트 등록 */
+@font-face {
+  font-family: 'GothicPOP';
+  src: url('./fonts/GothicPOP.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --glow-a: rgba(255, 94, 126, 0.24);
   --glow-b: rgba(114, 75, 168, 0.28);
@@ -12,12 +21,13 @@
   box-sizing: border-box;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  font-family: 'GothicPOP', 'Pretendard', 'Malgun Gothic', sans-serif;
 }
 
 body {
   background-color: #08090f;
   color: #e6ebff;
-  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  font-family: 'GothicPOP', 'Pretendard', 'Malgun Gothic', sans-serif;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -44,14 +54,17 @@ body[data-mood="sunset"] {
   --glow-a: rgba(255, 110, 96, 0.26);
   --glow-b: rgba(124, 62, 138, 0.28);
 }
+
 body[data-mood="day"] {
   --glow-a: rgba(130, 195, 255, 0.22);
   --glow-b: rgba(255, 214, 165, 0.18);
 }
+
 body[data-mood="rain"] {
   --glow-a: rgba(65, 125, 175, 0.25);
   --glow-b: rgba(28, 45, 72, 0.35);
 }
+
 body[data-mood="tense"] {
   --glow-a: rgba(98, 165, 255, 0.18);
   --glow-b: rgba(30, 22, 60, 0.48);
@@ -123,5 +136,8 @@ body[data-mood="tense"] {
 }
 
 @media (max-width: 768px) {
-  .hint { font-size: 11px; max-width: 72vw; }
+  .hint {
+    font-size: 11px;
+    max-width: 72vw;
+  }
 }
