@@ -514,7 +514,7 @@ const STORY = {
  * 5. WebGL(PixiJS) 게임 엔진 & 타임어택/연출 시스템
  * ============================================================================ */
 const WIDTH = 1280, HEIGHT = 720;
-const FONT_MAIN = 'Pretendard, "Malgun Gothic", sans-serif';
+const FONT_MAIN = 'GothicPOP, Pretendard, "Malgun Gothic", sans-serif';
 const FONT_SERIF = '"Gowun Batang", Pretendard, serif';
 
 let app, bgSprite, darkVignette, flashOverlay, charContainer, baseCharSprite, exprCharSprite, fallbackCharG;
